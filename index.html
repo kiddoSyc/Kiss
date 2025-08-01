@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You Only 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffe6ec, #fdd6f4);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    input {
+      padding: 0.6rem;
+      width: 80%;
+      margin-top: 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ff1493;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="main">
+    <h1>For You Only 💌</h1>
+    <p>Enter a name to reveal a surprise message ✨</p>
+    <form id="nameForm">
+      <input type="text" id="nameInput" placeholder="Enter their name..." required>
+      <button type="submit">Get Message 💖</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("nameForm");
+    const mainDiv = document.getElementById("main");
+
+    const messages = [
+      `Every moment with you feels like magic, NAME ✨❤️`,
+      `You're not just in my heart, NAME, you're my whole world 🌍💕`,
+      `Loving you is the easiest thing I’ve ever done, NAME 💞`,
+      `No matter what, you’ll always be my person, NAME 💖`,
+      `You're my peace, my smile, and my everything, NAME 🌸💗`,
+      `I’d choose you again and again, NAME, in every lifetime 🌹💘`,
+      `To the one who owns my heart — that’s you, NAME 💓✨`,
+      `NAME, you're the kind of person love was written for 📖❤️`
+    ];
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = document.getElementById("nameInput").value.trim() || "Love";
+      const message = messages[Math.floor(Math.random() * messages.length)].replace(/NAME/g, name);
+
+      mainDiv.innerHTML = `
+        <h1>Hey ${name} 💌</h1>
+        <p>${message}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
+
